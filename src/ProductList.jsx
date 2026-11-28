@@ -8,7 +8,10 @@ function ProductList({ onHomeClick }) {
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
     const [addedToCart, setAddedToCart] = useState({}); // Tracks which plants have already been added to the cart.
 
-const handleAddToCart = (product) => {
+    // Create the Redux dispatch function.
+    const dispatch = useDispatch();
+
+    const handleAddToCart = (product) => {
   dispatch(addItem(product)); // Dispatch the action to add the product to the cart (Redux action)
 
   setAddedToCart((prevState) => ({ // Update the local state to reflect that the product has been added
